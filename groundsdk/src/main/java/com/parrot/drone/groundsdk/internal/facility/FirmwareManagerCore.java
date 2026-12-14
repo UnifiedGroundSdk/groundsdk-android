@@ -82,6 +82,16 @@ public class FirmwareManagerCore extends SingletonComponentCore implements Firmw
          * @param observer observer notified when the download task state's change
          */
         void download(@NonNull FirmwareInfo firmware, @NonNull FirmwareDownloader.Task.Observer observer);
+
+        /**
+         * Registers a local firmware update file.
+         *
+         * @param firmware identifies the firmware the file contains
+         * @param file     the update file
+         *
+         * @return {@code true} if registered
+         */
+        boolean importLocal(@NonNull FirmwareIdentifier firmware, @NonNull java.io.File file);
     }
 
     /** Engine facility backend. */
@@ -120,6 +130,11 @@ public class FirmwareManagerCore extends SingletonComponentCore implements Firmw
     @Override
     public boolean isQueryingRemoteFirmwares() {
         return mQueryingRemote;
+    }
+
+    @Override
+    public boolean importLocalFirmware(@NonNull FirmwareIdentifier firmware, @NonNull java.io.File file) {
+        return mBackend.importLocal(firmware, file);
     }
 
     @NonNull

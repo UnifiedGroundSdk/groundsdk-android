@@ -284,6 +284,11 @@ public class FirmwareEngine extends EngineBase {
         public void download(@NonNull FirmwareInfo firmware, @NonNull FirmwareDownloader.Task.Observer observer) {
             mDownloader.download(Collections.singleton(firmware), observer);
         }
+
+        @Override
+        public boolean importLocal(@NonNull FirmwareIdentifier firmware, @NonNull java.io.File file) {
+            return mFirmwareStore.importLocalFirmware(firmware, file);
+        }
     };
 
     /** Listens to Internet connection availability changes. */

@@ -68,6 +68,19 @@ public interface FirmwareManager extends Facility {
      */
     boolean isQueryingRemoteFirmwares();
 
+    /**
+     * Makes a firmware update file the application provides
+     * (already checked by it, e.g. against known checksums) available
+     * locally, as if downloaded: the device's updater then offers it.
+     *
+     * @param firmware identifies the firmware (device model and version) the file contains
+     * @param file     the update file, kept where it is
+     *
+     * @return {@code true} if the file was registered
+     */
+    boolean importLocalFirmware(@NonNull com.parrot.drone.groundsdk.facility.firmware.FirmwareIdentifier firmware,
+                                @NonNull java.io.File file);
+
     /** Represents an available firmware update. */
     interface Entry {
 
