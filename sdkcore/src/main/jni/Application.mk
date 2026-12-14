@@ -1,2 +1,3 @@
 APP_PLATFORM := android-24
-APP_STL := c++_shared
+APP_STL := c++_static
+APP_LDFLAGS += -Wl,-z,max-page-size=16384
