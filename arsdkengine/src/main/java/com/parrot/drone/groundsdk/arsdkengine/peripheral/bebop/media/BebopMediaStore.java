@@ -72,6 +72,12 @@ public final class BebopMediaStore extends DronePeripheralController {
     @Nullable
     private List<MediaItemImpl> mCachedMediaList = null;
 
+    /** The media counts last reported by the drone. */
+    private int mLastPhotos = -1;
+
+    /** The media counts last reported by the drone. */
+    private int mLastVideos = -1;
+
     /**
      * Constructor.
      *
@@ -186,11 +192,20 @@ public final class BebopMediaStore extends DronePeripheralController {
                                 + nbvideos + ", nbrawphotos: " + nbrawphotos + "]");
             }
 
+            boolean changed = nbphotos + nbrawphotos != mLastPhotos || nbvideos != mLastVideos;
+            if (changed) {
+                mCachedMediaList = null;
+            }
+            mLastPhotos = nbphotos + nbrawphotos;
+            mLastVideos = nbvideos;
             mMediaStore.updatePhotoMediaCount(nbphotos + nbrawphotos)
                     .updateVideoMediaCount(nbvideos)
                     .updatePhotoResourceCount(nbphotos + nbrawphotos)
                     .updateVideoResourceCount(nbvideos)
                     .notifyUpdated();
+            if (changed) {
+                mMediaStore.notifyObservers();
+            }
         }
     };
 
@@ -312,7 +327,10 @@ public final class BebopMediaStore extends DronePeripheralController {
                     @Override
                     public void onTransferCompleted(boolean successful, @Nullable Object data) {
                         if (mCachedMediaList != null) mCachedMediaList.clear();
-                        new Handler(Looper.getMainLooper()).post(() -> callback.onRequestComplete(successful ? MediaRequest.Status.SUCCESS : MediaRequest.Status.FAILED));
+                        new Handler(Looper.getMainLooper()).post(() -> {
+                            callback.onRequestComplete(successful ? MediaRequest.Status.SUCCESS : MediaRequest.Status.FAILED);
+                            mMediaStore.notifyObservers();
+                        });
                     }
                     @Override
                     public void onTransferProgress(int percent) {
