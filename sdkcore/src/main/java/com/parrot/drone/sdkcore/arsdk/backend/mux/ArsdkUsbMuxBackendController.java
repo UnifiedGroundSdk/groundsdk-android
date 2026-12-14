@@ -40,6 +40,7 @@ import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.hardware.usb.UsbAccessory;
 import android.hardware.usb.UsbManager;
+import android.os.Build;
 import android.os.ParcelFileDescriptor;
 
 import androidx.annotation.NonNull;
@@ -194,6 +195,12 @@ public final class ArsdkUsbMuxBackendController extends ArsdkBackendController {
     private static final String ACTION_USB_ACCESSORY_PERMISSION =
             "com.parrot.drone.sdkcore.arsdk.backend.mux.ACTION_USB_ACCESSORY_PERMISSION";
 
+    /** Context.RECEIVER_NOT_EXPORTED (API 33), not in the SDK's compile SDK. */
+    private static final int RECEIVER_NOT_EXPORTED = 0x4;
+
+    /** PendingIntent.FLAG_MUTABLE (API 31), not in the SDK's compile SDK. */
+    private static final int FLAG_MUTABLE = 0x02000000;
+
     /**
      * Requests user permission to use an USB RC accessory.
      *
@@ -215,9 +222,15 @@ public final class ArsdkUsbMuxBackendController extends ArsdkBackendController {
                     mPermissionReceiver = null;
                 }
             };
-            mContext.registerReceiver(mPermissionReceiver, new IntentFilter(ACTION_USB_ACCESSORY_PERMISSION));
-            mUsbManager.requestPermission(rc,
-                    PendingIntent.getBroadcast(mContext, 0, new Intent(ACTION_USB_ACCESSORY_PERMISSION), 0));
+            IntentFilter filter = new IntentFilter(ACTION_USB_ACCESSORY_PERMISSION);
+            if (Build.VERSION.SDK_INT >= 33) {
+                mContext.registerReceiver(mPermissionReceiver, filter, RECEIVER_NOT_EXPORTED);
+            } else {
+                mContext.registerReceiver(mPermissionReceiver, filter);
+            }
+            Intent intent = new Intent(ACTION_USB_ACCESSORY_PERMISSION).setPackage(mContext.getPackageName());
+            int flags = Build.VERSION.SDK_INT >= 31 ? FLAG_MUTABLE : 0;
+            mUsbManager.requestPermission(rc, PendingIntent.getBroadcast(mContext, 0, intent, flags));
         }
     }
 
