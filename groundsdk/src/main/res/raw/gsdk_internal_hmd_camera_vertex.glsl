@@ -5,10 +5,10 @@ precision highp float;
 // uniform location 0 reserved for sampler in fragment shader
 
 // camera texture device-specific transform
-layout (location = 1) uniform mat4 camTransform;
+uniform mat4 camTransform;
 
 // camera quad scaling (used to maintain proper source aspect ratio)
-layout (location = 2) uniform vec2 camScale;
+uniform vec2 camScale;
 
 layout (location = 0) in vec2 position;
 layout (location = 1) in vec2 texCoords;

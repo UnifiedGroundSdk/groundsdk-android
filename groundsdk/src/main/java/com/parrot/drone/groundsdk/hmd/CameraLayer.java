@@ -114,6 +114,12 @@ class CameraLayer extends Compositor.Layer {
         /** GL program handle. */
         private final int mGlProgram;
 
+        /** Location of the camTransform uniform. */
+        private final int mCamTransformLocation;
+
+        /** Location of the camScale uniform. */
+        private final int mCamScaleLocation;
+
         /** GL Vertex Array Object. */
         private final int mGlVao;
 
@@ -146,6 +152,8 @@ class CameraLayer extends Compositor.Layer {
          */
         GlRenderer(@NonNull Resources resources) {
             mGlProgram = Shader.makeProgramFromResources(resources, VERTEX_SHADER_DESC, FRAGMENT_SHADER_DESC);
+            mCamTransformLocation = glGetUniformLocation(mGlProgram, "camTransform");
+            mCamScaleLocation = glGetUniformLocation(mGlProgram, "camScale");
 
             int[] names = new int[2];
             glGenVertexArrays(1, names, 0);
@@ -202,9 +210,9 @@ class CameraLayer extends Compositor.Layer {
             glActiveTexture(GL_TEXTURE0);
             mSurfaceTexture.updateTexImage(); // implicit texture bind
             mSurfaceTexture.getTransformMatrix(mCameraTransform);
-            glUniformMatrix4fv(1, 1, false, mCameraTransform, 0);
+            glUniformMatrix4fv(mCamTransformLocation, 1, false, mCameraTransform, 0);
 
-            glUniform2f(2, mCameraScaleX, mCameraScaleY);
+            glUniform2f(mCamScaleLocation, mCameraScaleX, mCameraScaleY);
 
             glDrawElements(GL_TRIANGLE_FAN, ELEMENTS.limit(), GL_UNSIGNED_BYTE, 0);
 

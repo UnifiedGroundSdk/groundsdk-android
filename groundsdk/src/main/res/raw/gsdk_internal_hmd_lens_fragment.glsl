@@ -2,7 +2,7 @@
 
 precision highp float;
 
-layout (location = 0) uniform sampler2D sampler;
+uniform sampler2D sampler;
 
 in vec2 fragTexCoordsR;
 in vec2 fragTexCoordsG;

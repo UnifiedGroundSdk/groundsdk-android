@@ -2,11 +2,9 @@
 
 precision highp float;
 
-// uniform location 0 reserved for sampler in fragment shader
-
 // lens mesh sizing
-layout (location = 1) uniform vec2 meshScale;
-layout (location = 2) uniform vec2 texScale;
+uniform vec2 meshScale;
+uniform vec2 texScale;
 
 layout (location = 0) in vec2 position;
 layout (location = 1) in vec2 texCoords;

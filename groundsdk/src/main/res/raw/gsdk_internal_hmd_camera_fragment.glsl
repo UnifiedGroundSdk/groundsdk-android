@@ -3,7 +3,7 @@
 
 precision highp float;
 
-layout (location = 0) uniform samplerExternalOES sampler;
+uniform samplerExternalOES sampler;
 
 in vec2 fragTexCoords;
 

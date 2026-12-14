@@ -64,6 +64,12 @@ final class LensProjection {
     /** GL program handle. */
     private final int mGlProgram;
 
+    /** Location of the meshScale uniform in the lens program. */
+    private final int mMeshScaleLocation;
+
+    /** Location of the texScale uniform in the lens program. */
+    private final int mTexScaleLocation;
+
     /** GL Frame Buffer Object. */
     private final int mGlFBo;
 
@@ -103,6 +109,8 @@ final class LensProjection {
      */
     LensProjection(@NonNull Resources resources) {
         mGlProgram = Shader.makeProgramFromResources(resources, VERTEX_SHADER_DESC, FRAGMENT_SHADER_DESC);
+        mMeshScaleLocation = glGetUniformLocation(mGlProgram, "meshScale");
+        mTexScaleLocation = glGetUniformLocation(mGlProgram, "texScale");
 
         int[] names = new int[4];
 
@@ -216,10 +224,10 @@ final class LensProjection {
         glBindVertexArray(mGlVao);
 
         // configure meshScale uniform
-        glUniform2f(1, mMeshScaleX, mMeshScaleY);
+        glUniform2f(mMeshScaleLocation, mMeshScaleX, mMeshScaleY);
 
         // configure texScale uniform
-        glUniform2f(2, mTexScaleX, mTexScaleY);
+        glUniform2f(mTexScaleLocation, mTexScaleX, mTexScaleY);
 
         // configure texture
         glActiveTexture(GL_TEXTURE0);
