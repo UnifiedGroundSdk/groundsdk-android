@@ -36,5 +36,7 @@ LOCAL_WHOLE_STATIC_LIBRARIES := $(SDKCORE_MODULES)
 LOCAL_SRC_FILES := empty.cpp
 
 LOCAL_LDLIBS := -llog -lz -lEGL -lGLESv3 -landroid
+# Android devices may use 16 KB memory pages. NDK r27 and older need both flags.
+LOCAL_LDFLAGS += -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
 
 include $(BUILD_SHARED_LIBRARY)
