@@ -77,15 +77,18 @@ static int source_open(const struct sdkcore_source *source, struct pdraw *pdraw)
 
 	char *url = NULL;
 
-	/* "net/rtsp/mambo": Miniature (Mambo/Rolling Spider) direct Wi-Fi connection.
-	 * The drone's IP is obtained from the discovery info; the RTSP resource
-	 * path "media/stream2" is fixed by the drone firmware.  Standard RTSP
-	 * port 554 is assumed (no port in the host component; pdraw's startRtsp()
-	 * splits on the first '/' after "rtsp://" to get the host and path).
-	 * Previously hardcoded to 192.168.99.1 (Mambo AP default) which broke
-	 * any connection where the drone is assigned a different address. */
+	/* "net/rtsp/mambo": live video of a Mambo that carries the FPV camera.
+	 * The address is fixed at 192.168.99.1 and must NOT be info->addr.
+	 * The camera module holds the Wi-Fi and answers the controller at
+	 * 192.168.99.3, so that is the address in the discovery info. The live
+	 * stream is asked for at 192.168.99.1, standard RTSP port 554, path
+	 * "media/stream2", as this line had it from 2019 until June 2026. From
+	 * June to December 2026 it used info->addr. On firmware 3.0.26 that
+	 * logged "rtsp_client: connecting to address 192.168.99.3 port 554" and
+	 * no video ever opened. Any other URL for this drone type is passed on
+	 * as given, by the RS3 case below. */
 	if (strcmp(self->url, "net/rtsp/mambo") == 0) {
-		res = asprintf(&url, "rtsp://%s/%s", info->addr, "media/stream2") == -1 ? -ENOMEM : 0;
+		res = asprintf(&url, "rtsp://%s/%s", "192.168.99.1", "media/stream2") == -1 ? -ENOMEM : 0;
 		GOTO_IF_ERR(res, out);
 
 	} else if (strcmp(self->url, "net/arstream2") == 0)  {
