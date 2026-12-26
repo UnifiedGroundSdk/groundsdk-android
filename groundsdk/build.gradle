@@ -27,7 +27,7 @@ dependencies {
 
     implementation androidXAnnotations
 
-    implementation 'org.conscrypt:conscrypt-android:2.2.1'
+    implementation 'org.conscrypt:conscrypt-android:2.10.0'
 
     //noinspection GradleDependency
 //    implementation 'commons-net:commons-net:3.6'

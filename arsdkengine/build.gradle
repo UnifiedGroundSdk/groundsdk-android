@@ -28,7 +28,7 @@ dependencies {
 
     implementation androidXAnnotations
 
-    implementation 'com.google.firebase:firebase-crashlytics:17.1.0'
+    implementation 'com.google.firebase:firebase-crashlytics:19.2.1'
 
 //    androidTestImplementation project(':sdkcore-testing')
 //    androidTestImplementation androidXTestCore
