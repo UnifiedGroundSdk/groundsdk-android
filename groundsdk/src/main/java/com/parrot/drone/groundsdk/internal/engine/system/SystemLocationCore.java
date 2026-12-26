@@ -47,6 +47,7 @@ import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationResult;
+import com.google.android.gms.location.Priority;
 import com.parrot.drone.groundsdk.internal.Logging;
 import com.parrot.drone.groundsdk.internal.utility.SystemLocation;
 import com.parrot.drone.sdkcore.ulog.ULog;
@@ -384,8 +385,8 @@ public final class SystemLocationCore implements SystemLocation {
             ULog.i(Logging.TAG_MONITOR, "Start monitoring device location [FUSED]");
             mLocationType = LocationType.FUSED;
             mFusedLocationClient.requestLocationUpdates(
-                    new LocationRequest().setInterval(mPreferredTimeInterval).setFastestInterval(mFastestTimeInterval)
-                                         .setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY),
+                    new LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, mPreferredTimeInterval)
+                            .setMinUpdateIntervalMillis(mFastestTimeInterval).build(),
                     mLocationCallback, null);
             mLocationManager.addNmeaListener(mNmeaListener);
         }
